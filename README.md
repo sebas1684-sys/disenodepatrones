@@ -1,0 +1,2 @@
+# disenodepatrones
+Avance del proyecto
