@@ -1,0 +1,45 @@
+@startuml TuCanchaYa_Paquetes
+skinparam shadowing false
+skinparam packageStyle rectangle
+
+package "controller" as controller
+package "dto" as dto
+package "service" as service
+package "service.impl" as impl
+package "repository" as repository
+package "model" as model
+package "model.enums" as enums
+package "exception" as exception
+package "config" as config
+package "pattern" {
+  package "singleton" as singleton
+  package "strategy" as strategy
+  package "builder" as builder
+  package "decorator" as decorator
+  package "factory" as factory
+  package "observer" as observer
+}
+
+controller --> service
+controller --> dto
+controller --> model
+impl ..|> service
+impl --> repository
+impl --> dto
+impl --> exception
+impl --> builder
+impl --> observer
+impl --> singleton
+impl --> factory
+impl --> strategy
+repository --> model
+model --> enums
+builder --> strategy
+builder --> decorator
+decorator --> singleton
+strategy --> singleton
+observer --> service
+factory --> model
+config --> repository
+config --> service
+@enduml

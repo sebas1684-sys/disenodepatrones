@@ -1,0 +1,119 @@
+@startuml Patron_Singleton
+skinparam shadowing false
+class ConfiguracionSistema <<Singleton>> {
+  - {static} instancia: ConfiguracionSistema
+  - horasMinimasCancelacion: int
+  - maxBloquesPorReserva: int
+  - porcentajeCargoServicio: BigDecimal
+  - ConfiguracionSistema()
+  + {static} getInstance(): ConfiguracionSistema
+}
+ReservaServiceImpl ..> ConfiguracionSistema
+CargoServicioDecorator ..> ConfiguracionSistema
+TarifaHoraPunta ..> ConfiguracionSistema
+@enduml
+
+@startuml Patron_FactoryMethod
+skinparam shadowing false
+abstract class PagoCreator {
+  # {abstract} crearProcesador(): ProcesadorPago
+  + registrarPago(reserva, metodo): Pago
+}
+class PagoEfectivoCreator
+class PagoTransferenciaCreator
+class PagoTarjetaCreator
+interface ProcesadorPago {
+  + procesar(monto): String
+}
+class ProcesadorEfectivo
+class ProcesadorTransferencia
+class ProcesadorTarjeta
+class PagoCreatorRegistry { + obtener(nombreMetodo): PagoCreator }
+PagoCreator <|-- PagoEfectivoCreator
+PagoCreator <|-- PagoTransferenciaCreator
+PagoCreator <|-- PagoTarjetaCreator
+ProcesadorPago <|.. ProcesadorEfectivo
+ProcesadorPago <|.. ProcesadorTransferencia
+ProcesadorPago <|.. ProcesadorTarjeta
+PagoEfectivoCreator ..> ProcesadorEfectivo : crea
+PagoTransferenciaCreator ..> ProcesadorTransferencia : crea
+PagoTarjetaCreator ..> ProcesadorTarjeta : crea
+PagoCreatorRegistry o-- PagoCreator
+PagoServiceImpl ..> PagoCreatorRegistry
+@enduml
+
+@startuml Patron_Builder
+skinparam shadowing false
+class ReservaBuilder {
+  - usuario: Usuario
+  - promocion: Promocion
+  - bloques: List<Disponibilidad>
+  + conUsuario(u): ReservaBuilder
+  + agregarBloque(d): ReservaBuilder
+  + conPromocion(p): ReservaBuilder
+  + build(): Reserva
+}
+class Reserva
+ReservaBuilder ..> Reserva : construye
+ReservaBuilder ..> SelectorTarifa
+ReservaServiceImpl ..> ReservaBuilder
+@enduml
+
+@startuml Patron_Decorator
+skinparam shadowing false
+interface CalculadorTotal {
+  + calcular(): BigDecimal
+  + descripcion(): String
+}
+class TotalBase
+abstract class CalculadorDecorator { # envuelto: CalculadorTotal }
+class DescuentoPromocionDecorator
+class CargoServicioDecorator
+CalculadorTotal <|.. TotalBase
+CalculadorTotal <|.. CalculadorDecorator
+CalculadorDecorator <|-- DescuentoPromocionDecorator
+CalculadorDecorator <|-- CargoServicioDecorator
+CalculadorDecorator o-- CalculadorTotal : envuelve
+@enduml
+
+@startuml Patron_Strategy
+skinparam shadowing false
+interface EstrategiaTarifa {
+  + aplica(bloque): boolean
+  + precioPorHora(cancha, bloque): BigDecimal
+  + nombre(): String
+}
+class TarifaNormal
+class TarifaHoraPunta
+class TarifaFinDeSemana
+class SelectorTarifa { + seleccionar(bloque): EstrategiaTarifa }
+EstrategiaTarifa <|.. TarifaNormal
+EstrategiaTarifa <|.. TarifaHoraPunta
+EstrategiaTarifa <|.. TarifaFinDeSemana
+SelectorTarifa o-- EstrategiaTarifa
+@enduml
+
+@startuml Patron_Observer
+skinparam shadowing false
+interface ReservaSubject {
+  + registrar(o)
+  + quitar(o)
+  + notificar(reserva, evento)
+}
+interface ReservaObserver {
+  + actualizar(reserva, evento)
+}
+class ReservaPublisher
+class NotificacionObserver
+class DisponibilidadObserver
+enum EventoReserva {
+  CREADA
+  CONFIRMADA
+  CANCELADA
+}
+ReservaSubject <|.. ReservaPublisher
+ReservaObserver <|.. NotificacionObserver
+ReservaObserver <|.. DisponibilidadObserver
+ReservaPublisher o-- ReservaObserver
+ReservaServiceImpl ..> ReservaSubject
+@enduml

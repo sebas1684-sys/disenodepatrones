@@ -1,0 +1,120 @@
+@startuml TuCanchaYa_Dominio
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam linetype ortho
+hide empty members
+
+class Rol {
+  - id: Long
+  - nombre: String
+  - descripcion: String
+}
+class Usuario {
+  - id: Long
+  - nombres: String
+  - apellidos: String
+  - correo: String
+  - contrasena: String
+  - telefono: String
+}
+class Deporte {
+  - id: Long
+  - nombre: String
+  - descripcion: String
+}
+class ComplejoDeportivo {
+  - id: Long
+  - nombre: String
+  - direccion: String
+  - telefono: String
+  - descripcion: String
+}
+class Cancha {
+  - id: Long
+  - nombre: String
+  - capacidad: Integer
+  - precioPorHora: BigDecimal
+  - estado: EstadoCancha
+}
+class HorarioAtencion {
+  - id: Long
+  - diaSemana: DayOfWeek
+  - horaApertura: LocalTime
+  - horaCierre: LocalTime
+  - activo: Boolean
+}
+class Disponibilidad {
+  - id: Long
+  - fecha: LocalDate
+  - horaInicio: LocalTime
+  - horaFin: LocalTime
+  - estado: EstadoDisponibilidad
+}
+class Reserva {
+  - id: Long
+  - codigo: String
+  - fechaCreacion: LocalDateTime
+  - total: BigDecimal
+  - estado: EstadoReserva
+}
+class DetalleReserva {
+  - id: Long
+  - precioUnitario: BigDecimal
+  - subtotal: BigDecimal
+}
+class Pago {
+  - id: Long
+  - monto: BigDecimal
+  - fechaPago: LocalDateTime
+  - estado: EstadoPago
+  - referencia: String
+}
+class MetodoPago {
+  - id: Long
+  - nombre: String
+  - descripcion: String
+  - activo: Boolean
+}
+class Promocion {
+  - id: Long
+  - codigo: String
+  - descripcion: String
+  - porcentajeDescuento: BigDecimal
+  - fechaInicio: LocalDate
+  - fechaFin: LocalDate
+}
+class Notificacion {
+  - id: Long
+  - tipo: TipoNotificacion
+  - mensaje: String
+  - fecha: LocalDateTime
+  - leida: Boolean
+}
+class Calificacion {
+  - id: Long
+  - puntuacion: Integer
+  - fecha: LocalDate
+}
+class Resena {
+  - id: Long
+  - comentario: String
+  - fecha: LocalDate
+}
+
+Rol "1" <-- "0..*" Usuario : tiene
+ComplejoDeportivo "1" *-- "1..*" Cancha : contiene
+Deporte "1" <-- "0..*" Cancha : practica
+Cancha "1" *-- "0..*" HorarioAtencion : funciona en
+Cancha "1" *-- "0..*" Disponibilidad : ofrece
+Usuario "1" --> "0..*" Reserva : realiza
+Reserva "1" *-- "1..*" DetalleReserva : contiene
+DetalleReserva "0..*" --> "1" Disponibilidad : ocupa
+Reserva "1" -- "0..1" Pago : se paga con
+Pago "0..*" --> "1" MetodoPago : usa
+Promocion "0..1" <-- "0..*" Reserva : aplica
+Usuario "1" --> "0..*" Notificacion : recibe
+Usuario "1" --> "0..*" Calificacion : emite
+Cancha "1" <-- "0..*" Calificacion : recibe
+Usuario "1" --> "0..*" Resena : escribe
+Cancha "1" <-- "0..*" Resena : recibe
+@enduml

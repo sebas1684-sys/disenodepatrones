@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TuCanchaYa · Reserva tu cancha</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚽</text></svg>">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Source+Sans+3:wght@400;600&display=swap">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<header>
+  <div class="top">
+    <div class="logo">TuCanchaYa<small>Reserva de canchas deportivas</small></div>
+    <form class="sesion" id="formLogin" autocomplete="off">
+      <span class="hola" id="hola" hidden></span>
+      <input id="correo" type="email" placeholder="Correo" value="cliente@tucanchaya.pe" aria-label="Correo">
+      <input id="clave" type="password" placeholder="Contraseña" value="Cliente123" aria-label="Contraseña">
+      <button class="chip" type="submit">Entrar</button>
+    </form>
+  </div>
+  <nav role="tablist" aria-label="Secciones">
+    <button role="tab" aria-selected="true" data-vista="reservar">Reservar</button>
+    <button role="tab" aria-selected="false" data-vista="mis">Mis reservas</button>
+    <button role="tab" aria-selected="false" data-vista="noti">Notificaciones</button>
+    <button role="tab" aria-selected="false" data-vista="patrones">Patrones de diseño</button>
+  </nav>
+</header>
+
+<main>
+  <!-- RESERVAR -->
+  <section class="vista activa" id="v-reservar">
+    <div class="layout">
+      <div>
+        <h2>Elige tu cancha</h2>
+        <div class="filtros" id="filtros" aria-label="Filtrar por deporte"></div>
+        <div class="canchas" id="canchas"><div class="vacio">Cargando canchas…</div></div>
+
+        <div class="panel">
+          <h3 id="tituloHoras">Horarios</h3>
+          <div class="fechas">
+            <label for="fecha">Fecha</label><input type="date" id="fecha">
+            <button class="chip" id="hoy" type="button">Hoy</button>
+            <button class="chip" id="manana" type="button">Mañana</button>
+          </div>
+          <div class="horas" id="horas"><div class="vacio" style="grid-column:1/-1">Selecciona una cancha para ver sus horarios.</div></div>
+        </div>
+      </div>
+
+      <aside class="boleta" aria-label="Resumen de tu reserva">
+        <header><h3>Tu reserva</h3><div class="meta" id="resCancha">Aún no eliges cancha</div></header>
+        <ul id="items"><li class="meta">Marca uno o más horarios (máx. 4).</li></ul>
+        <div class="fila"><span class="meta">Precio base estimado</span><span id="base">S/ 0.00</span></div>
+        <label for="promo" class="meta">Código promocional</label>
+        <input id="promo" value="TUCANCHA10">
+        <div class="fila"><span>Total</span><span class="total" id="total">—</span></div>
+        <div class="meta" id="nota">El total final lo calcula el servidor (tarifa, descuento y cargo por servicio).</div>
+        <button class="btn" id="btnReservar" type="button" style="margin-top:.8rem" disabled>Reservar</button>
+
+        <div id="pago" hidden style="margin-top:1rem;border-top:2px dashed var(--linea);padding-top:1rem">
+          <div class="fila"><b id="codigo"></b><span class="pill" id="estado"></span></div>
+          <label for="metodo" class="meta">Método de pago</label>
+          <select id="metodo"></select>
+          <button class="btn pagar" id="btnPagar" type="button">Pagar reserva</button>
+          <button class="btn sec" id="btnCancelar" type="button">Cancelar reserva</button>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- MIS RESERVAS -->
+  <section class="vista" id="v-mis">
+    <h2>Mis reservas</h2>
+    <div id="tablaReservas"></div>
+  </section>
+
+  <!-- NOTIFICACIONES -->
+  <section class="vista" id="v-noti">
+    <h2>Notificaciones</h2>
+    <div id="listaNoti"></div>
+  </section>
+
+  <!-- PATRONES -->
+  <section class="vista" id="v-patrones">
+    <h2>Patrones de diseño aplicados</h2>
+    <p class="meta">Cada acción de esta pantalla pasa por uno o más patrones del backend.</p>
+    <div class="patrones">
+      <article class="patron"><div class="tipo">Creacional</div><h3>Singleton</h3>
+        <p>Una sola configuración global: cancelación mínima de 2 h, máximo 4 bloques por reserva, cargo del 5 % y hora punta de 18:00 a 22:00.</p>
+        <code>ConfiguracionSistema</code></article>
+      <article class="patron"><div class="tipo">Creacional</div><h3>Factory Method</h3>
+        <p>Al pagar, cada método (efectivo, tarjeta, transferencia) crea su propio procesador con el mismo flujo de registro.</p>
+        <code>PagoCreator</code></article>
+      <article class="patron"><div class="tipo">Creacional</div><h3>Builder</h3>
+        <p>Arma la reserva paso a paso: usuario, bloques, promoción, detalles y total, y valida que esté completa.</p>
+        <code>ReservaBuilder</code></article>
+      <article class="patron"><div class="tipo">Estructural</div><h3>Decorator</h3>
+        <p>El total parte del subtotal y se le agregan capas: descuento por promoción y cargo por servicio.</p>
+        <code>CalculadorDecorator</code></article>
+      <article class="patron"><div class="tipo">Comportamiento</div><h3>Strategy</h3>
+        <p>El precio por hora cambia según el horario: normal, hora punta o fin de semana. Mira las etiquetas "hora punta" en los horarios.</p>
+        <code>EstrategiaTarifa</code></article>
+      <article class="patron"><div class="tipo">Comportamiento</div><h3>Observer</h3>
+        <p>Al crear, confirmar o cancelar una reserva se bloquea o libera el horario y se envía una notificación, sin que el servicio los conozca.</p>
+        <code>ReservaPublisher</code></article>
+    </div>
+  </section>
+</main>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/app.js"></script>
+</body>
+</html>
